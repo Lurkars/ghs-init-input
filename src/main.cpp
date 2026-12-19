@@ -177,9 +177,7 @@ uint8_t postInitiative() {
   initiativeCommand["id"] = "character.initiative";
   initiativeCommand["parameters"][0] = playerNumber;
   initiativeCommand["parameters"][1] = value;
-  if (longRest) {
-    initiativeCommand["parameters"][2] = true;
-  }
+  initiativeCommand["parameters"][2] = longRest;
   return postCommand(initiativeCommand);
 }
 
@@ -242,6 +240,7 @@ uint8_t postLootDraw() {
   JsonDocument lootDrawCommand;
   lootDrawCommand["id"] = "character.loot.draw";
   lootDrawCommand["parameters"][0] = playerNumber;
+  lootDrawCommand["parameters"][1] = esp_random() & 0x7FFFFFFF;
   return postCommand(lootDrawCommand);
 }
 
